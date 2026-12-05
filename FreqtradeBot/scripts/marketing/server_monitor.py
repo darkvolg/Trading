@@ -8,7 +8,7 @@ and a daily health summary report.
 
 Servers:
     - Senko Digital: 144.31.135.97 (main — landing, bots, marketing)
-    - Yandex Cloud:  84.201.178.73 (VPN server, backup)
+    - Yandex Cloud:  158.160.243.47 (VPN server, backup)
 
 Cron entries (on both servers):
     */5 * * * * /usr/bin/python3 /opt/freqtrade/scripts/marketing/server_monitor.py
@@ -59,7 +59,7 @@ SERVERS = {
     },
     "yandex": {
         "name": "Yandex Cloud",
-        "ip": "84.201.178.73",
+        "ip": "158.160.243.47",
     },
 }
 
@@ -510,7 +510,7 @@ def run_daily_report(server_key: str) -> None:
             lines.append(f"  \u2022 {check['label']}: \u274c {r.get('error', 'FAIL')}")
 
     lines.append("")
-    lines.append(f"<b>Yandex Cloud</b> (84.201.178.73): {yandex_status}")
+    lines.append(f"<b>Yandex Cloud</b> (158.160.243.47): {yandex_status}")
 
     for r in yandex_results:
         check = r["check"]

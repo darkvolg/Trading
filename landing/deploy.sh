@@ -13,7 +13,7 @@ REMOTE_DIR="/var/www/trendrider"
 SSH_KEY="~/.ssh/senko_deploy"
 
 # VPN proxy (vpn-b) — required, direct SSH doesn't work
-VPN_HOST="84.201.178.73"
+VPN_HOST="158.160.243.47"
 VPN_PORT="22"
 VPN_USER="yc-user"
 VPN_KEY="~/.ssh/yandex_vpn"

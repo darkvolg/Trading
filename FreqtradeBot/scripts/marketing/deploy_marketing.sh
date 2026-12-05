@@ -24,7 +24,7 @@ CONTENT_BANK="$SCRIPT_DIR/content_bank.json"
 SERVER_MONITOR="$SCRIPT_DIR/server_monitor.py"
 
 # ── SSH config ──────────────────────────────────────────────────────────────
-YANDEX_HOST="yc-user@84.201.178.73"
+YANDEX_HOST="yc-user@158.160.243.47"
 YANDEX_KEY="$HOME/.ssh/yandex_vpn"
 
 SENKO_HOST="root@144.31.135.97"
@@ -98,9 +98,9 @@ echo ""
 info "Step 1: Testing SSH connectivity..."
 
 if $YANDEX_SSH "echo ok" >/dev/null 2>&1; then
-    ok "Yandex Cloud (84.201.178.73) — connected"
+    ok "Yandex Cloud (158.160.243.47) — connected"
 else
-    fail "Cannot connect to Yandex Cloud (84.201.178.73)"
+    fail "Cannot connect to Yandex Cloud (158.160.243.47)"
     exit 1
 fi
 
@@ -229,7 +229,7 @@ echo "    - server_monitor.py   → $SENKO_REMOTE_DIR/"
 echo "    - Cron: twitter 2x/day, reddit 1x/day, remind 1x/day"
 echo "    - Cron: server monitor every 5 min + daily report 08:00"
 echo ""
-echo "  Yandex Cloud (84.201.178.73):"
+echo "  Yandex Cloud (158.160.243.47):"
 echo "    - server_monitor.py   → $YANDEX_REMOTE_DIR/"
 echo "    - Cron: server monitor every 5 min + daily report 08:00"
 echo ""
