@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Service — TrendRider",
   description: "Terms of Service for TrendRider algorithmic crypto trading signals.",
+  alternates: { canonical: "https://trendrider.net/terms" },
 };
 
 export default function TermsPage() {

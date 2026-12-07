@@ -6,11 +6,14 @@ export const dynamic = "force-static";
 
 const BASE_URL = "https://trendrider.net";
 
+// Moved posts (noindex stubs, nginx 301 to new URL) — keep out of sitemap
+const EXCLUDED_SLUGS = new Set(["how-to-read-crypto-trading-signals"]);
+
 function getBlogSlugs(): string[] {
   const blogDir = join(process.cwd(), "app", "blog");
   return readdirSync(blogDir).filter((name) => {
     const full = join(blogDir, name);
-    return statSync(full).isDirectory() && !name.startsWith("_");
+    return statSync(full).isDirectory() && !name.startsWith("_") && !EXCLUDED_SLUGS.has(name);
   });
 }
 

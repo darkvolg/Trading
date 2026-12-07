@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy — TrendRider",
   description: "Privacy Policy for TrendRider algorithmic crypto trading signals.",
+  alternates: { canonical: "https://trendrider.net/privacy" },
 };
 
 export default function PrivacyPage() {
