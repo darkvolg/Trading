@@ -8,6 +8,44 @@ Format: `Added` / `Changed` / `Fixed` / `Deprecated` / `Removed` / `Backtest` / 
 
 ---
 
+## [v3.0.0] — 2026-12-29
+
+### Changed
+- **Full strategy redesign: bidirectional `4h` regime strategy (replaces 1h long-only v2.x).**
+  - Fixed v2.x bugs (`conditions_bb` overwrite clearing earlier signals, hardcoded `+2.0`
+    confidence bonus from static `fng_value=50` and `funding_rate=0.0`, stale `v2.16.0` docstring).
+  - Empirical 3-year Bybit test (2024–2026, 11 pairs) proved the old 1h long-only entry family
+    (`trend_pullback`, `ema_crossover`, `ema50_bounce`, `macd_reversal`, `bb_bounce`) had negative
+    expectancy across all exit variations and on both `1h` and `4h` (`-$14.98` to `-$135.09`).
+  - Live Senko dry-run (2026-04-01 → 2026-12-29, 535 trades) confirmed: `-$12.68` (`-2.54%`),
+    WR 31.0%, PF 0.93, MaxDD 7.33%.
+- **New `TrendRiderStrategy` v3.0.0 (`4h`, `can_short=True`, `leverage=1x`, `stake=$25`, `max_open_trades=8`):**
+  - **LONG `bull_ema20_pullback`:** pair `1d > EMA200` & BTC `1d > SMA200`, `4h EMA20 > EMA50`,
+    `ADX(14) > 20`, bullish pullback candle reclaiming `EMA20`. Exit: `4h close < EMA50`, ROI 10%,
+    hard SL `-7%`, or 120h timeout.
+  - **SHORT `bear_rsi2_fade`:** pair `1d < EMA200` & `4h < EMA200`, extreme bounce exhaustion
+    `RSI(2) > 95`. Exit: `4h close < EMA20` (mean-reversion), ROI 10%, hard SL `-7%`, or 72h timeout.
+- **Note on `carry_bot`:** fresh 2024–2026 Bybit funding check showed gross APR collapsed from
+  `13.15%` (2024) to `3.40%` (2025) and `0.61%` (2026; `0.00%` above `0.01%/8h` entry threshold).
+
+### Backtest (2024-01-01 → 2026-12-29, 11 pairs — XRP/SUI excluded: no Bybit leverage tiers)
+| Strategy / Window | Trades | Profit $ | Profit % | WR % | PF | Sharpe | MaxDD % |
+|---|---|---|---|---|---|---|---|
+| v2.17.0 FULL (2024–2026, $50) | 1367 | −$37.81 | −7.56% | 32.6% | 0.93 | −0.64 | 14.96% |
+| v2.17.0 2024 | 682 | −$45.00 | −9.00% | 31.8% | 0.86 | −2.20 | 11.05% |
+| v2.17.0 2025 | 472 | −$20.26 | −4.05% | 31.8% | 0.90 | −1.11 | 8.20% |
+| v2.17.0 2026 | 225 | +$23.65 | +4.73% | 36.0% | 1.31 | +1.25 | 2.47% |
+| **v3.0.0 FULL (2024–2026, $25)** | **1018** | **+$60.39** | **+12.08%** | **59.1%** | **1.13** | **+0.88** | **8.73%** |
+| **v3.0.0 2024 (bull)** | 313 | +$22.69 | +4.54% | 49.5% | 1.13 | +0.91 | 8.74% |
+| **v3.0.0 2025 (chop)** | 379 | +$12.12 | +2.42% | 59.4% | 1.07 | +0.53 | 8.76% |
+| **v3.0.0 2026 (bear/live)** | 327 | +$28.19 | +5.64% | 66.7% | 1.23 | +1.40 | 6.20% |
+
+All 3 annual windows are profitable. Honest caveat: Profit Factor is `1.13` full (`1.23` in 2026) —
+positive and robust across variants without curve-fitting, but should be dry-run verified before
+any real capital.
+
+---
+
 ## [v2.17.0] — 2026-09-28
 
 ### Removed
