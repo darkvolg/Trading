@@ -178,6 +178,8 @@ export default function Home() {
         ]}
         pageLinks={[
           { label: t.navLive, href: "/live" },
+          { label: "Calculator", href: "/calculator" },
+          { label: "Blog", href: "/blog" },
         ]}
         githubUrl="https://github.com/darkvolg/Trading"
       />

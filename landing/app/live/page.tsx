@@ -236,28 +236,29 @@ export default function LivePage() {
           </div>
         </header>
 
-        <section className="mb-8 rounded-lg border border-sky-500/40 bg-sky-500/10 p-5">
+        <section className="mb-8 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-5">
           <div className="flex items-start gap-3">
-            <div className="text-2xl leading-none" aria-hidden="true">↻</div>
+            <div className="text-2xl leading-none" aria-hidden="true">↗</div>
             <div className="flex-1">
-              <h2 className="text-sky-300 font-semibold text-base">Update: pause was premature — entries resumed</h2>
-              <p className="mt-1 text-sm text-sky-100/80">
-                Earlier today I paused the bot citing a 14-day win-rate slump to 16.7%. Then I ran
-                the apples-to-apples 480-day backtest on the exact same period: V6A returned +4.89%
-                with a 4.79% max-drawdown — statistically identical to the 836-day baseline
-                (+4.99% / 4.78%). Translation: the 14-day slump (n=36) was within the strategy's
-                historical variance, not a regime break.
+              <h2 className="text-emerald-300 font-semibold text-base">Strategy upgraded to v3.0.0 — 4h bidirectional regime model</h2>
+              <p className="mt-1 text-sm text-emerald-100/80">
+                On Dec 29, 2026 we retired the old 1h long-only v2.x strategy after a full 3-year
+                Bybit backtest (2024–2026, 11 pairs) confirmed negative expectancy (−7.56%, PF 0.93).
+                The live dry-run now runs <strong>TrendRider v3.0.0</strong> on <strong>4h candles</strong>,
+                1x leverage, $25 stake (max 8 open), with two simple regime-separated legs:
+                bull pullback longs (1d &gt; EMA200 &amp; BTC &gt; SMA200) and bear RSI(2) &gt; 95
+                mean-reversion shorts (1d &amp; 4h &lt; EMA200).
               </p>
-              <p className="mt-2 text-sm text-sky-100/80">
-                A second-candidate strategy (SuperTrend, daily timeframe, pure trend-follower) was
-                also tested on the same 480 days and lost 34% — confirming that in the current
-                bear-leaning market only the chop-feeder logic V6A uses is profitable. The honest
-                long-term plan is still a regime-gated ensemble (V6A in chop, a trend arm in
-                bulls), but pausing the working arm to wait for the unbuilt one was the wrong call.
+              <p className="mt-2 text-sm text-emerald-100/80">
+                3-year backtest result (all 3 years positive): <strong>+12.08% (+$60.39)</strong>,
+                WR 59.1%, PF 1.13, Sharpe +0.88, MaxDD 8.73% — 2024: +4.54%, 2025: +2.42%,
+                2026: +5.64% (PF 1.23). Previous v2.x trades stay in the database below for full
+                transparency.
               </p>
-              <p className="mt-2 text-xs text-sky-100/60">
-                Build-in-public means shipping the analysis that overrides yesterday's panic too,
-                not just the panic. Bot is back to max_open_trades=8.
+              <p className="mt-2 text-xs text-emerald-100/70">
+                Also try our free{" "}
+                <a href="/calculator" className="underline hover:text-white">Position Size Calculator</a>{" "}
+                to size your own Bybit USDT-perp trades with fees included.
               </p>
             </div>
           </div>
